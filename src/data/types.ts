@@ -44,6 +44,7 @@ export interface Review {
 export type DataPractice =
   | 'icloud-sync'
   | 'revenuecat'
+  | 'cloud-narration'
   | 'storekit'
   | 'camera-on-device'
   | 'camera-pcc'

@@ -917,9 +917,9 @@ export const apps: AppData[] = [
         icon: 'speaker',
         title: { fr: 'Lecture à voix haute', en: 'Read aloud', de: 'Vorlesen' },
         text: {
-          fr: 'L’histoire peut être racontée par les voix intégrées à iOS.',
-          en: 'The story can be narrated with the voices built into iOS.',
-          de: 'Die Geschichte kann mit den in iOS integrierten Stimmen erzählt werden.',
+          fr: 'Des voix douces racontent l’histoire, même écran verrouillé. Avec Lumi+, elle peut l’être avec votre propre voix.',
+          en: 'Gentle voices tell the story, even with the screen locked. With Lumi+, it can be told in your own voice.',
+          de: 'Sanfte Stimmen erzählen die Geschichte, auch bei gesperrtem Bildschirm. Mit Lumi+ sogar mit deiner eigenen Stimme.',
         },
       },
       {
@@ -950,17 +950,31 @@ export const apps: AppData[] = [
         },
       },
     ],
+    pricing: {
+      model: 'subscription',
+      premiumName: { fr: 'Lumi+', en: 'Lumi+', de: 'Lumi+' },
+      free: [
+        { fr: '3 histoires offertes', en: '3 free stories', de: '3 Geschichten gratis' },
+        { fr: 'Histoires de 3 et 5 minutes', en: '3 and 5 minute stories', de: 'Geschichten mit 3 und 5 Minuten' },
+        { fr: 'Narration à voix haute', en: 'Read-aloud narration', de: 'Vorlesen' },
+      ],
+      premium: [
+        { fr: 'Histoires illimitées', en: 'Unlimited stories', de: 'Unbegrenzte Geschichten' },
+        { fr: 'Histoires de 8 et 10 minutes', en: '8 and 10 minute stories', de: 'Geschichten mit 8 und 10 Minuten' },
+        { fr: 'Narration avec votre voix', en: 'Narration in your own voice', de: 'Erzählt mit deiner Stimme' },
+      ],
+    },
     reviews: [],
     theme: { accent: '#6a4ee8', gradient: ['#4b33c9', '#160f4d'], glow: '#ffc56b' },
     requirements: { fr: 'iOS 26 ou ultérieur', en: 'iOS 26 or later', de: 'Ab iOS 26' },
-    languages: ['FR', 'EN'],
+    languages: ['FR', 'EN', 'DE', 'IT', 'ES', 'PT'],
     contactEmail: EMAIL,
     userData: {
       fr: 'les histoires créées, leurs paramètres et le prénom éventuellement saisi',
       en: 'the stories you create, their settings and any first name you enter',
       de: 'die erstellten Geschichten, ihre Einstellungen und einen eventuell eingegebenen Vornamen',
     },
-    privacy: { updated: UPDATED, practices: ['story-generation', 'speech'], draft: true },
+    privacy: { updated: UPDATED, practices: ['story-generation', 'cloud-narration', 'revenuecat'] },
     terms: {
       updated: UPDATED,
       purpose: {
@@ -968,9 +982,8 @@ export const apps: AppData[] = [
         en: 'an iOS app that generates personalized bedtime stories for children',
         de: 'einer iOS-App, die personalisierte Gutenachtgeschichten für Kinder erzeugt',
       },
-      purchases: 'none',
+      purchases: 'subscription',
       clauses: ['ai-content'],
-      draft: true,
     },
   },
 ];

@@ -94,11 +94,11 @@ export function buildPrivacy(app: AppData, lang: Lang): LegalDocument {
       'histoires',
       { fr: 'Création des histoires', en: 'How stories are created', de: 'Wie Geschichten entstehen' },
       {
-        fr: `<p>Pour écrire une histoire, l’app envoie à notre fonction serveur, hébergée par ${a(LINKS.supabase, 'Supabase')}, les paramètres que vous avez choisis : âge de l’enfant, héros, compagnon, décor, durée de lecture, langue de l’appareil et, uniquement si vous le saisissez, le prénom de l’enfant. Ces paramètres sont transmis à un modèle d’intelligence artificielle qui rédige le texte, puis l’histoire est renvoyée à l’app.</p>
+        fr: `<p>Pour écrire une histoire, l’app envoie à notre fonction serveur, hébergée par ${a(LINKS.supabase, 'Supabase')}, les paramètres que vous avez choisis : âge de l’enfant, héros, compagnon, décor, durée de lecture, langue de l’appareil et, uniquement si vous le saisissez, le prénom de l’enfant. Ces paramètres sont transmis à un modèle d’intelligence artificielle d’OpenAI, sans conservation demandée, qui rédige le texte, puis l’histoire est renvoyée à l’app.</p>
 <p>Aucun compte ni identifiant personnel n’accompagne la demande, et ces informations ne servent qu’à générer l’histoire demandée. Le prénom est facultatif : laissez le champ vide si vous préférez ne pas le transmettre.</p>`,
-        en: `<p>To write a story, the app sends the settings you chose to our server function, hosted by ${a(LINKS.supabase, 'Supabase')}: the child’s age, hero, companion, setting, reading time, device language and, only if you enter it, the child’s first name. These settings are passed to an artificial intelligence model that writes the text, and the story is then returned to the app.</p>
+        en: `<p>To write a story, the app sends the settings you chose to our server function, hosted by ${a(LINKS.supabase, 'Supabase')}: the child’s age, hero, companion, setting, reading time, device language and, only if you enter it, the child’s first name. These settings are passed to an OpenAI artificial intelligence model, with no retention requested, that writes the text, and the story is then returned to the app.</p>
 <p>No account or personal identifier is attached to the request, and this information is only used to generate the story you asked for. The first name is optional: leave the field empty if you would rather not send it.</p>`,
-        de: `<p>Um eine Geschichte zu schreiben, sendet die App die von dir gewählten Einstellungen an unsere Serverfunktion, die bei ${a(LINKS.supabase, 'Supabase')} gehostet wird: Alter des Kindes, Held, Begleiter, Schauplatz, Lesedauer, Gerätesprache und – nur wenn du ihn eingibst – den Vornamen des Kindes. Diese Einstellungen werden an ein KI-Modell übergeben, das den Text schreibt; anschließend wird die Geschichte an die App zurückgeschickt.</p>
+        de: `<p>Um eine Geschichte zu schreiben, sendet die App die von dir gewählten Einstellungen an unsere Serverfunktion, die bei ${a(LINKS.supabase, 'Supabase')} gehostet wird: Alter des Kindes, Held, Begleiter, Schauplatz, Lesedauer, Gerätesprache und – nur wenn du ihn eingibst – den Vornamen des Kindes. Diese Einstellungen werden ohne Speicheranforderung an ein KI-Modell von OpenAI übergeben, das den Text schreibt; anschließend wird die Geschichte an die App zurückgeschickt.</p>
 <p>Der Anfrage ist weder ein Konto noch eine persönliche Kennung beigefügt, und diese Informationen dienen ausschließlich dazu, die gewünschte Geschichte zu erzeugen. Der Vorname ist optional: Lass das Feld leer, wenn du ihn lieber nicht übermitteln möchtest.</p>`,
       },
     );
@@ -182,6 +182,21 @@ export function buildPrivacy(app: AppData, lang: Lang): LegalDocument {
         fr: `<p>La lecture à voix haute utilise les voix de synthèse intégrées à iOS : le texte est lu directement par votre appareil.</p>`,
         en: `<p>Reading aloud uses the speech voices built into iOS: the text is read directly by your device.</p>`,
         de: `<p>Das Vorlesen nutzt die in iOS integrierten Sprachausgabe-Stimmen: Der Text wird direkt von deinem Gerät vorgelesen.</p>`,
+      },
+    );
+  }
+
+  if (has('cloud-narration')) {
+    add(
+      'narration',
+      { fr: 'Narration et voix enregistrée', en: 'Narration and recorded voice', de: 'Erzählstimme und aufgenommene Stimme' },
+      {
+        fr: `<p>Pour lire une histoire à voix haute, son texte est envoyé, via notre fonction serveur, au service de synthèse vocale de ${a('https://mistral.ai/terms#privacy-policy', 'Mistral AI')} (France), qui produit l’audio. Le fichier audio est ensuite enregistré sur votre appareil, avec l’histoire.</p>
+<p>Si vous enregistrez votre voix (Lumi+), l’enregistrement reste sur votre appareil et est exclu des sauvegardes. Il est envoyé à Mistral AI avec chaque passage à raconter, uniquement pour produire cet audio, et n’est pas conservé par notre service. Vous pouvez supprimer une voix à tout moment dans les réglages de l’app ; les histoires déjà racontées avec elle sont alors effacées.</p>`,
+        en: `<p>To read a story aloud, its text is sent, through our server function, to the speech service of ${a('https://mistral.ai/terms#privacy-policy', 'Mistral AI')} (France), which produces the audio. The audio file is then saved on your device, with the story.</p>
+<p>If you record your voice (Lumi+), the recording stays on your device and is excluded from backups. It is sent to Mistral AI with each passage to narrate, only to produce that audio, and is not kept by our service. You can delete a voice at any time in the app’s settings; the stories already told with it are then erased.</p>`,
+        de: `<p>Um eine Geschichte vorzulesen, wird ihr Text über unsere Serverfunktion an den Sprachdienst von ${a('https://mistral.ai/terms#privacy-policy', 'Mistral AI')} (Frankreich) gesendet, der das Audio erzeugt. Die Audiodatei wird anschließend zusammen mit der Geschichte auf deinem Gerät gespeichert.</p>
+<p>Wenn du deine Stimme aufnimmst (Lumi+), bleibt die Aufnahme auf deinem Gerät und ist von Backups ausgeschlossen. Sie wird mit jedem vorzulesenden Abschnitt an Mistral AI gesendet, nur um dieses Audio zu erzeugen, und wird von unserem Dienst nicht gespeichert. Du kannst eine Stimme jederzeit in den Einstellungen der App löschen; die damit bereits erzählten Geschichten werden dann gelöscht.</p>`,
       },
     );
   }
