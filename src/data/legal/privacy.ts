@@ -22,6 +22,7 @@ const LINKS = {
   },
   revenuecat: 'https://www.revenuecat.com/privacy/',
   supabase: 'https://supabase.com/privacy',
+  openMeteo: 'https://open-meteo.com/en/terms',
   cnil: 'https://www.cnil.fr/',
 };
 
@@ -38,10 +39,17 @@ export function buildPrivacy(app: AppData, lang: Lang): LegalDocument {
   const name = app.name;
   const email = app.contactEmail;
   const online = has('story-generation');
+  const weather = has('weather-lookup');
   const icloud = has('icloud-sync');
   const purchases = has('revenuecat') || has('storekit');
 
-  const summary = online
+  const summary = weather
+    ? tr({
+        fr: `${name} ne demande aucun compte, n’affiche aucune publicité, ne vous suit pas et ne demande jamais votre position. Vos villes sont enregistrées sur votre appareil ; pour obtenir les prévisions, l’app envoie le nom recherché ou les coordonnées de ces villes au service météo Open-Meteo.`,
+        en: `${name} requires no account, shows no ads, does not track you and never asks for your location. Your cities are saved on your device; to get the forecast, the app sends the name you search for or the coordinates of those cities to the Open-Meteo weather service.`,
+        de: `${name} verlangt kein Konto, zeigt keine Werbung, verfolgt dich nicht und fragt nie nach deinem Standort. Deine Städte werden auf deinem Gerät gespeichert; um die Vorhersage abzurufen, sendet die App den gesuchten Namen oder die Koordinaten dieser Städte an den Wetterdienst Open-Meteo.`,
+      })
+    : online
     ? tr({
         fr: `${name} ne demande aucun compte, n’affiche aucune publicité et ne vous suit pas. Pour écrire une histoire, les choix faits dans l’app sont envoyés à notre serveur ; l’histoire obtenue est ensuite conservée uniquement sur votre appareil.`,
         en: `${name} requires no account, shows no ads and does not track you. To write a story, the choices you make in the app are sent to our server; the resulting story is then kept only on your device.`,
@@ -80,14 +88,29 @@ export function buildPrivacy(app: AppData, lang: Lang): LegalDocument {
     'donnees',
     { fr: 'Les données que vous saisissez', en: 'Data you enter', de: 'Daten, die du eingibst' },
     {
-      fr: `<p>Les informations que vous saisissez dans ${name} — ${app.userData.fr} — sont enregistrées dans le stockage local de l’app, sur votre appareil. ${online ? 'Elles ne sont pas conservées sur nos serveurs.' : 'Elles ne nous sont jamais transmises et nous n’y avons pas accès.'}</p>
+      fr: `<p>Les informations que vous saisissez dans ${name} — ${app.userData.fr} — sont enregistrées dans le stockage local de l’app, sur votre appareil. ${weather ? 'Nous n’y avons pas accès.' : online ? 'Elles ne sont pas conservées sur nos serveurs.' : 'Elles ne nous sont jamais transmises et nous n’y avons pas accès.'}</p>
 <p>Si vous sauvegardez votre appareil (sauvegarde iCloud ou sur ordinateur), ces données peuvent être incluses dans la sauvegarde. Celle-ci est gérée par Apple, conformément à sa ${a(LINKS.applePrivacy.fr, 'politique de confidentialité')}.</p>`,
-      en: `<p>The information you enter in ${name} — ${app.userData.en} — is saved in the app’s local storage, on your device. ${online ? 'It is not kept on our servers.' : 'It is never sent to us and we have no access to it.'}</p>
+      en: `<p>The information you enter in ${name} — ${app.userData.en} — is saved in the app’s local storage, on your device. ${weather ? 'We have no access to it.' : online ? 'It is not kept on our servers.' : 'It is never sent to us and we have no access to it.'}</p>
 <p>If you back up your device (iCloud or computer backup), this data may be included in the backup, which is managed by Apple under its ${a(LINKS.applePrivacy.en, 'privacy policy')}.</p>`,
-      de: `<p>Die Informationen, die du in ${name} eingibst – ${app.userData.de} –, werden im lokalen Speicher der App auf deinem Gerät gesichert. ${online ? 'Sie werden nicht auf unseren Servern aufbewahrt.' : 'Sie werden nie an uns übertragen, und wir haben keinen Zugriff darauf.'}</p>
+      de: `<p>Die Informationen, die du in ${name} eingibst – ${app.userData.de} –, werden im lokalen Speicher der App auf deinem Gerät gesichert. ${weather ? 'Wir haben keinen Zugriff darauf.' : online ? 'Sie werden nicht auf unseren Servern aufbewahrt.' : 'Sie werden nie an uns übertragen, und wir haben keinen Zugriff darauf.'}</p>
 <p>Wenn du dein Gerät sicherst (iCloud-Backup oder Backup auf dem Computer), können diese Daten im Backup enthalten sein. Dieses wird von Apple gemäß seiner ${a(LINKS.applePrivacy.de, 'Datenschutzrichtlinie')} verwaltet.</p>`,
     },
   );
+
+  if (weather) {
+    add(
+      'meteo',
+      { fr: 'Prévisions météo', en: 'Weather forecasts', de: 'Wettervorhersage' },
+      {
+        fr: `<p>L’app et ses widgets interrogent directement le service ${a(LINKS.openMeteo, 'Open-Meteo')}. Ils lui envoient le nom de la ville que vous recherchez, la langue de l’app, puis les coordonnées des villes choisies et de points situés autour d’elles, pour obtenir les prévisions, le relief et le climat. Il s’agit des coordonnées des villes, jamais de votre position : l’app n’y a pas accès.</p>
+<p>Aucun compte ni identifiant n’accompagne ces demandes. Comme pour toute connexion à Internet, Open-Meteo reçoit votre adresse IP et peut la conserver temporairement dans ses journaux techniques, selon ses propres conditions. Nous ne recevons aucune de ces informations.</p>`,
+        en: `<p>The app and its widgets query the ${a(LINKS.openMeteo, 'Open-Meteo')} service directly. They send it the city name you search for, the app language, then the coordinates of the cities you chose and of points around them, to get the forecast, terrain and climate. These are the coordinates of the cities, never your location: the app has no access to it.</p>
+<p>No account or identifier is attached to these requests. As with any internet connection, Open-Meteo receives your IP address and may keep it temporarily in its technical logs, under its own terms. We receive none of this information.</p>`,
+        de: `<p>Die App und ihre Widgets fragen den Dienst ${a(LINKS.openMeteo, 'Open-Meteo')} direkt ab. Sie senden ihm den gesuchten Städtenamen, die Sprache der App sowie die Koordinaten der gewählten Städte und umliegender Punkte, um Vorhersage, Gelände und Klima abzurufen. Es handelt sich um die Koordinaten der Städte, nie um deinen Standort: Die App hat keinen Zugriff darauf.</p>
+<p>Den Anfragen ist weder ein Konto noch eine Kennung beigefügt. Wie bei jeder Internetverbindung erhält Open-Meteo deine IP-Adresse und kann sie gemäß seinen eigenen Bedingungen vorübergehend in technischen Protokollen speichern. Wir erhalten keine dieser Informationen.</p>`,
+      },
+    );
+  }
 
   if (has('story-generation')) {
     add(

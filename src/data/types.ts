@@ -50,6 +50,7 @@ export type DataPractice =
   | 'camera-pcc'
   | 'notifications'
   | 'story-generation'
+  | 'weather-lookup'
   | 'speech'
   | 'external-links';
 

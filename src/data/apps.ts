@@ -986,6 +986,48 @@ export const apps: AppData[] = [
       clauses: ['ai-content'],
     },
   },
+  // ─────────────────────────────────────────────────────────── Pixel Weather (bientôt)
+  {
+    slug: 'pixelweather',
+    status: 'soon',
+    bundleId: 'com.benjaminbleriot.PixelWeather',
+    icon: '/images/apps/pixelweather/icon.webp',
+    name: 'Pixel Weather',
+    category: { fr: 'Météo', en: 'Weather', de: 'Wetter' },
+    tagline: { fr: 'La météo en pixel art', en: 'The weather in pixel art', de: 'Das Wetter als Pixel Art' },
+    eyebrow: { fr: 'Bientôt', en: 'Coming soon', de: 'Demnächst' },
+    headline: { fr: 'La météo,<br>en pixel art.', en: 'The weather,<br>in pixel art.', de: 'Das Wetter<br>als Pixel Art.' },
+    lead: { fr: 'Pixel Weather transforme les prévisions en un tableau vivant : le soleil se couche derrière la ville, la neige tombe sur les sommets, la pluie balaie la mer.', en: 'Pixel Weather turns the forecast into a living scene: the sun sets behind the skyline, snow falls on the mountains, rain sweeps across the sea.', de: 'Pixel Weather verwandelt die Vorhersage in eine lebendige Szene: Die Sonne sinkt hinter die Skyline, Schnee fällt auf die Berge, Regen zieht übers Meer.' },
+    highlights: [
+      { icon: 'globe', label: { fr: 'Partout dans le monde', en: 'Anywhere in the world', de: 'Überall auf der Welt' } },
+      { icon: 'ban', label: { fr: 'Sans publicité', en: 'No ads', de: 'Ohne Werbung' } },
+      { icon: 'user-off', label: { fr: 'Sans compte', en: 'No account', de: 'Ohne Konto' } },
+    ],
+    features: [
+      { icon: 'mountain', title: { fr: 'Un décor par lieu', en: 'A scene for every place', de: 'Eine Szene für jeden Ort' }, text: { fr: 'Montagne, ville, mer, campagne, désert ou grand froid, selon le relief et le climat.', en: 'Mountains, city, sea, countryside, desert or polar, based on terrain and climate.', de: 'Berge, Stadt, Meer, Land, Wüste oder Polar, je nach Gelände und Klima.' } },
+      { icon: 'moon', title: { fr: 'Le ciel tel qu’il est', en: 'The sky as it is', de: 'Der Himmel, wie er ist' }, text: { fr: 'Le soleil, la lune et les couleurs suivent l’heure et le temps qu’il fait.', en: 'The sun, moon and colors follow the time of day and the weather.', de: 'Sonne, Mond und Farben folgen der Tageszeit und dem Wetter.' } },
+      { icon: 'chart', title: { fr: 'Heure par heure', en: 'Hour by hour', de: 'Stunde für Stunde' }, text: { fr: 'Glissez le doigt sur le graphique pour parcourir la journée.', en: 'Slide your finger across the chart to explore the day.', de: 'Wische über das Diagramm und entdecke den Tag.' } },
+      { icon: 'calendar', title: { fr: 'Sept jours', en: 'Seven days', de: 'Sieben Tage' }, text: { fr: 'Maximales, minimales, ressenti, pluie, vent et humidité.', en: 'Highs, lows, feels-like, rain, wind and humidity.', de: 'Höchst- und Tiefstwerte, gefühlte Temperatur, Regen, Wind und Luftfeuchtigkeit.' } },
+      { icon: 'device', title: { fr: 'Des widgets', en: 'Widgets', de: 'Widgets' }, text: { fr: 'Trois tailles, avec une ville et un décor différents pour chacun.', en: 'Three sizes, each with its own city and scenery.', de: 'Drei Größen, jeweils mit eigener Stadt und Szenerie.' } },
+    ],
+    faq: [
+      { q: { fr: 'Comment ajouter une ville ?', en: 'How do I add a city?', de: 'Wie füge ich eine Stadt hinzu?' }, a: { fr: 'Touchez la loupe en bas à droite, puis cherchez une ville. Pour en supprimer une, balayez-la vers la gauche dans la liste.', en: 'Tap the magnifying glass at the bottom right, then search for a city. To delete one, swipe it left in the list.', de: 'Tippe unten rechts auf die Lupe und suche eine Stadt. Zum Löschen wische sie in der Liste nach links.' } },
+      { q: { fr: 'Comment ajouter un widget ?', en: 'How do I add a widget?', de: 'Wie füge ich ein Widget hinzu?' }, a: { fr: 'Maintenez le doigt sur l’écran d’accueil, touchez Modifier, puis Ajouter un widget et choisissez PixelWeather. Maintenez ensuite le doigt sur le widget pour choisir sa ville et son décor.', en: 'Touch and hold the Home Screen, tap Edit, then Add Widget and choose PixelWeather. Then touch and hold the widget to pick its city and scenery.', de: 'Halte den Home-Bildschirm gedrückt, tippe auf „Bearbeiten“, dann auf „Widget hinzufügen“ und wähle PixelWeather. Halte danach das Widget gedrückt, um Stadt und Szenerie zu wählen.' } },
+      { q: { fr: 'D’où viennent les prévisions ?', en: 'Where does the forecast come from?', de: 'Woher stammt die Vorhersage?' }, a: { fr: 'Du service Open-Meteo.com, sous licence CC BY 4.0.', en: 'From the Open-Meteo.com service, under the CC BY 4.0 license.', de: 'Vom Dienst Open-Meteo.com, unter der Lizenz CC BY 4.0.' } },
+    ],
+    reviews: [],
+    theme: { accent: '#c2502a', gradient: ['#a5352a', '#2b1822'], glow: '#ffe096' },
+    requirements: { fr: 'iOS 26 ou ultérieur', en: 'iOS 26 or later', de: 'Ab iOS 26' },
+    languages: ['FR', 'EN', 'DE', 'ES', 'IT', 'PT'],
+    contactEmail: EMAIL,
+    userData: { fr: 'les villes que vous ajoutez et le décor choisi pour chacune', en: 'the cities you add and the scenery chosen for each', de: 'die hinzugefügten Städte und die jeweils gewählte Szenerie' },
+    privacy: { updated: '2026-12-24', practices: ['weather-lookup', 'external-links'] },
+    terms: {
+      updated: '2026-12-24',
+      purpose: { fr: 'une application iOS qui affiche les prévisions météo en pixel art', en: 'an iOS app that displays weather forecasts in pixel art', de: 'einer iOS-App, die Wettervorhersagen als Pixel Art anzeigt' },
+      purchases: 'none',
+    },
+  },
 ];
 
 export const visibleApps = apps.filter((app) => !app.hidden);
